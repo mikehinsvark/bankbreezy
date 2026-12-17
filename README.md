@@ -1,0 +1,21 @@
+# BankBreezy business funding
+
+One static landing page serves all agents. No build step is required.
+
+## Agent links
+
+Use `https://bankbreezy.loans/AA0233` with your assigned code in place of AA0233. Keep leading zeros. All five Apply Now buttons open `https://davidallencapital.com/business-capital-apply/AA0233` with the same code. Check the destination before sharing. David Allen Capital manages agent assignments and application attribution.
+
+The page accepts AA followed by 4 to 8 digits, ignoring case. A path code wins over a conflicting query value. Old links such as `/?refid=AA0233` and `/?refid=0233` also work. The homepage defaults to AA0233 if the query is missing or invalid. No agent code is stored between visits.
+
+## GitHub Pages
+
+Use **Settings > Pages > Deploy from a branch** with **main** and **/ (root)**. Set the custom domain to `bankbreezy.loans` and enable HTTPS when the certificate is ready. Preserve the custom domain setting when making future updates.
+
+GitHub Pages is a static host. AA0233 has a physical directory. Other valid codes use the custom `404.html` handler to open the homepage and restore the clean link in the browser. Keep that file at the published root. Invalid paths stay on the error page.
+
+For automated link checkers that do not run JavaScript, use the homepage with `?refid=AA0233`, replacing the code as needed. To give a specific agent a physical path as well, copy the AA0233 directory to their code and change both code references inside the new index file.
+
+## Checking an update
+
+Open a new agent link in a fresh browser tab. Refresh and switch themes, use the calculator and open the video. Verify each application link ends with the expected code. Use a second code in the same browser to confirm the previous code is gone. No application submission is needed.
