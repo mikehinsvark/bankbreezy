@@ -6,7 +6,7 @@ One static landing page serves all agents. No build step is required.
 
 Use `https://bankbreezy.loans/AA0233` with your assigned code in place of AA0233. Keep leading zeros. All five Apply Now buttons open `https://davidallencapital.com/business-capital-apply/AA0233` with the same code. Check the destination before sharing. David Allen Capital manages agent assignments and application attribution.
 
-The page accepts AA followed by 4 to 8 digits, ignoring case. A path code wins over a conflicting query value. Old links such as `/?refid=AA0233` and `/?refid=0233` also work. No agent code is stored between visits.
+The page accepts either AA followed by 4 to 8 digits (ignoring case) or an exact nine-digit DAC ID. For a numeric ID, use the nine digits as the path without adding AA. The site preserves leading zeros for both formats. A path code wins over a conflicting query value. Old links such as `/?refid=AA0233` and `/?refid=0233` also work. This landing page does not store IDs between visits. On DBR Products, agents with a separate nine-digit DAC ID can save it in section 07 for links #21 and #22 only. Clearing the separate ID returns those links to the DREAMS ID.
 
 The BankBreezy footer link opens the agent’s company page, e.g. `https://bankbreezy.com/aa0233`. If a code is missing or malformed, or JavaScript is disabled, this footer link stays hidden and has no destination. The application and program links still default to AA0233 when no valid code is supplied. Check the agent name on the company page before sharing; this site checks the code format, not agent registration.
 

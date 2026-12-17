@@ -5,12 +5,16 @@
   // code to the real homepage, where all relative assets resolve normally.
   const url = new URL(location.href);
   const params = url.searchParams;
-  const pathCode = url.pathname.match(/^\/(?:bankbreezy\/)?(AA\d{4,8})\/?$/i)?.[1];
-  const routed = params.get('bbagent');
-  const fromRoute = pathCode || (/^AA\d{4,8}$/i.test(routed) ? routed : '');
+  function normalizeDacId(value) {
+    const code = (value || '').trim();
+    return /^(?:AA\d{4,8}|\d{9})$/i.test(code) ? code.toUpperCase() : null;
+  }
+  const pathCode = url.pathname.match(/^\/(?:bankbreezy\/)?([^/]+)\/?$/i)?.[1];
+  const fromRoute = normalizeDacId(pathCode) || normalizeDacId(params.get('bbagent'));
   const legacy = [...params].find(([key]) => key.toLowerCase() === 'refid')?.[1] || '';
-  const match = /^(?:AA)?(\d{4,8})$/i.exec((fromRoute || legacy).trim());
-  const rep = match ? 'AA' + match[1] : 'AA0233';
+  // Only old refid links imply AA for bare digits. A numeric DAC path is literal.
+  const explicitId = fromRoute || (/^\d{4,8}$/.test(legacy.trim()) ? 'AA' + legacy.trim() : normalizeDacId(legacy));
+  const rep = explicitId || 'AA0233';
   if (fromRoute && url.protocol !== 'file:') {
     const prefix = url.pathname.startsWith('/bankbreezy/') ? '/bankbreezy/' : '/';
     url.pathname = prefix + rep;
@@ -29,7 +33,7 @@
     a.href = dac + 'business-capital/' + rep;
   });
   // Only show the company link for an explicit agent, never the default.
-  if (match) {
+  if (explicitId) {
     const bank = get('[data-bank]');
     bank.href = 'https://bankbreezy.com/' + rep.toLowerCase();
     bank.hidden = false;

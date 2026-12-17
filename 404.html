@@ -19,11 +19,12 @@
     const root = url.pathname.startsWith('/bankbreezy/') ? '/bankbreezy/' : '/';
     const home = document.getElementById('home');
     home.href = root;
-    const match = /^([Aa]{2}\d{4,8})\/?$/.exec(url.pathname.slice(root.length));
-    if (match) {
+    const code = url.pathname.slice(root.length).replace(/\/$/, '');
+    // Keep the assigned DAC code intact; the homepage validates it before use.
+    if (/^(?:AA\d{4,8}|\d{9})$/i.test(code)) {
       document.getElementById('message').textContent = 'Opening your funding page…';
       url.pathname = root;
-      url.searchParams.set('bbagent', match[1].toUpperCase());
+      url.searchParams.set('bbagent', code);
       home.href = url.href;
       location.replace(url.href);
     }
