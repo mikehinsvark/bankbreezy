@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>BankBreezy | Business Funding</title>
+  <style>
+    body{background:#071b37;color:#f5faff;font:17px/1.55 system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:1.5rem}
+    h1{font-size:1.8rem}a{color:#6cf3dc}
+  </style>
+</head>
+<body>
+  <h1>BankBreezy</h1>
+  <p id="message">We couldn’t find that page. Check the link with your agent.</p>
+  <a href="/" id="home">Open the funding page</a>
+  <script>
+    const url = new URL(location.href);
+    const root = url.pathname.startsWith('/bankbreezy/') ? '/bankbreezy/' : '/';
+    const home = document.getElementById('home');
+    home.href = root;
+    const match = /^([Aa]{2}\d{4,8})\/?$/.exec(url.pathname.slice(root.length));
+    if (match) {
+      document.getElementById('message').textContent = 'Opening your funding page…';
+      url.pathname = root;
+      url.searchParams.set('bbagent', match[1].toUpperCase());
+      home.href = url.href;
+      location.replace(url.href);
+    }
+  </script>
+</body>
+</html>
