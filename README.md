@@ -6,7 +6,9 @@ One static landing page serves all agents. No build step is required.
 
 Use `https://bankbreezy.loans/AA0233` with your assigned code in place of AA0233. Keep leading zeros. All five Apply Now buttons open `https://davidallencapital.com/business-capital-apply/AA0233` with the same code. Check the destination before sharing. David Allen Capital manages agent assignments and application attribution.
 
-The page accepts AA followed by 4 to 8 digits, ignoring case. A path code wins over a conflicting query value. Old links such as `/?refid=AA0233` and `/?refid=0233` also work. The homepage defaults to AA0233 if the query is missing or invalid. No agent code is stored between visits.
+The page accepts AA followed by 4 to 8 digits, ignoring case. A path code wins over a conflicting query value. Old links such as `/?refid=AA0233` and `/?refid=0233` also work. No agent code is stored between visits.
+
+The BankBreezy footer link opens the agent’s company page, e.g. `https://bankbreezy.com/aa0233`. If a code is missing or malformed, or JavaScript is disabled, this footer link stays hidden and has no destination. The application and program links still default to AA0233 when no valid code is supplied. Check the agent name on the company page before sharing; this site checks the code format, not agent registration.
 
 ## GitHub Pages
 

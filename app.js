@@ -28,7 +28,12 @@
   document.querySelectorAll('[data-program]').forEach(a => {
     a.href = dac + 'business-capital/' + rep;
   });
-  get('[data-bank]').href = 'https://bankbreezy.com/?refid=' + rep;
+  // Only show the company link for an explicit agent, never the default.
+  if (match) {
+    const bank = get('[data-bank]');
+    bank.href = 'https://bankbreezy.com/' + rep.toLowerCase();
+    bank.hidden = false;
+  }
 
   const root = document.documentElement;
   const theme = get('#theme');
